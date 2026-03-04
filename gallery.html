@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Coastal Tile Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: #F5F0EB; color: #1A2B2B; }
+
+    /* NAV */
+    .nav-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(245,240,235,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(42,122,123,0.12); }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo img { height: 48px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #1A2B2B; text-decoration: none; opacity: 0.8; transition: opacity 0.2s ease; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: #2A7A7B; }
+    .nav-cta { background: #2A7A7B; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.625rem 1.5rem; border-radius: 2px; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; box-shadow: 0 4px 16px rgba(42,122,123,0.25); }
+    .nav-cta:hover { background: #1d5758; transform: translateY(-1px); }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* PAGE HERO */
+    .page-hero { padding: 10rem 2rem 5rem; background: #1A2B2B; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(42,122,123,0.08)' stroke-width='1'%3E%3Crect x='0' y='0' width='60' height='60'/%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E") repeat; }
+    .page-hero-inner { max-width: 1280px; margin: 0 auto; position: relative; }
+    .page-tag { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #2A7A7B; margin-bottom: 1rem; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 400; color: #fff; line-height: 1.1; letter-spacing: -0.02em; }
+    .page-title em { font-style: italic; color: rgba(255,255,255,0.55); }
+    .page-sub { font-family: 'DM Sans', sans-serif; font-size: 1.0625rem; font-weight: 300; color: rgba(255,255,255,0.55); max-width: 500px; margin-top: 1.25rem; line-height: 1.65; }
+
+    /* GALLERY */
+    .gallery-section { padding: 6rem 2rem; }
+    .gallery-inner { max-width: 1280px; margin: 0 auto; }
+
+    .project-block { margin-bottom: 6rem; }
+    .project-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(26,43,43,0.12); display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+    .project-location { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #2A7A7B; margin-bottom: 0.5rem; }
+    .project-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 500; color: #1A2B2B; }
+    .project-caption { font-size: 0.875rem; color: rgba(26,43,43,0.55); line-height: 1.6; max-width: 480px; }
+
+    .photo-grid-1 { display: grid; grid-template-columns: 1fr; gap: 4px; }
+    .photo-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .photo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .photo-grid-5 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 4px; }
+    .photo-grid-5 .span-2 { grid-column: span 2; }
+    .photo-grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+    @media (max-width: 768px) {
+      .photo-grid-2, .photo-grid-3, .photo-grid-5, .photo-grid-6 { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid-5 .span-2 { grid-column: span 1; }
+    }
+    @media (max-width: 480px) {
+      .photo-grid-2, .photo-grid-3, .photo-grid-5, .photo-grid-6 { grid-template-columns: 1fr; }
+    }
+
+    .photo-item { position: relative; overflow: hidden; border-radius: 2px; }
+    .photo-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .photo-grid-1 .photo-item img { aspect-ratio: 16/7; }
+    .photo-grid-5 .span-2 .photo-item img { aspect-ratio: auto; height: 100%; min-height: 240px; }
+    .photo-item:hover img { transform: scale(1.04); }
+    .photo-item::after { content: ''; position: absolute; inset: 0; background: rgba(42,122,123,0); transition: background 0.3s ease; pointer-events: none; }
+    .photo-item:hover::after { background: rgba(42,122,123,0.12); }
+
+    /* INSTA FOOTER */
+    .insta-strip { background: #2A7A7B; padding: 4rem 2rem; text-align: center; }
+    .insta-strip h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: #fff; margin-bottom: 0.75rem; }
+    .insta-strip p { color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 1.75rem; }
+    .insta-btn { display: inline-flex; align-items: center; gap: 0.625rem; background: #fff; color: #2A7A7B; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.875rem 2rem; border-radius: 2px; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+    .insta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .insta-btn:active { transform: translateY(0); }
+
+    /* FOOTER */
+    footer { background: #111d1d; padding: 4rem 2rem 2.5rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-logo img { height: 52px; width: auto; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.9; }
+    .footer-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.45); margin-top: 0.75rem; }
+    .footer-nav { display: flex; gap: 4rem; flex-wrap: wrap; }
+    .footer-nav-col h4 { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #2A7A7B; margin-bottom: 1rem; }
+    .footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-nav-col a { font-size: 0.9rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s ease; }
+    .footer-nav-col a:hover { color: #fff; }
+    .footer-bottom { padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 0.8125rem; color: rgba(255,255,255,0.3); }
+
+    @media (max-width: 768px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="Logo.jpeg" alt="Coastal Tile Solutions"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="tel:0422783310" class="nav-cta">Call 0422 783 310</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="page-tag">Portfolio</p>
+    <h1 class="page-title">Our Work Across<br><em>the Sunshine Coast</em></h1>
+    <p class="page-sub">Every project tells a story. Browse our completed work — from pool surrounds to full home renovations.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="gallery-inner">
+
+    <!-- Project 1: Noosa Full House -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Noosa, QLD</p>
+          <h2 class="project-name">Full House Renovation — Kitkat Mosaic, Large Format & Bathrooms</h2>
+        </div>
+        <p class="project-caption">Kitkat mosaic tiles on the stair base and island bench, brick bond 1200×600s inside, 600×600s on the outdoor patio, plus multiple bathrooms upstairs.</p>
+      </div>
+      <div class="photo-grid-5">
+        <div class="span-2">
+          <div class="photo-item" style="height:100%;">
+            <img src="images/hero.jpg" alt="Noosa house — living area" loading="lazy" style="aspect-ratio:unset;height:100%;min-height:360px;">
+          </div>
+        </div>
+        <div class="photo-item"><img src="images/gallery/noosa2.jpg" alt="Noosa house" loading="lazy"></div>
+        <div class="photo-item"><img src="images/work/noosa1.jpg" alt="Noosa house" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/noosa3.jpg" alt="Noosa house" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/noosa4.jpg" alt="Noosa house" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/noosa5.jpg" alt="Noosa house" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 2: Buderim Bathroom -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Buderim, QLD</p>
+          <h2 class="project-name">Bathroom Renovation — 600×600 with Gold/Bronze Trims</h2>
+        </div>
+        <p class="project-caption">Super tidy bathroom in 600×600 tiles with gold/bronze trims for the niche, window and doorway.</p>
+      </div>
+      <div class="photo-grid-3">
+        <div class="photo-item"><img src="images/services/bathroom1.jpg" alt="Bathroom Buderim" loading="lazy"></div>
+        <div class="photo-item"><img src="images/services/bathroom2.jpg" alt="Bathroom Buderim" loading="lazy"></div>
+        <div class="photo-item"><img src="images/services/bathroom2.jpg" alt="Bathroom Buderim" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 3: Pool Mudjimba -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Mudjimba, QLD</p>
+          <h2 class="project-name">Pool Surround Tiling</h2>
+        </div>
+        <p class="project-caption">New pool surround tiling completed — non-slip, durable, and built to last in Queensland conditions.</p>
+      </div>
+      <div class="photo-grid-3">
+        <div class="photo-item"><img src="images/services/pool1.jpg" alt="Pool Mudjimba" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/pool_mudjimba2.jpg" alt="Pool Mudjimba" loading="lazy"></div>
+        <div class="photo-item"><img src="images/work/pool_mudjimba.jpg" alt="Pool Mudjimba" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 4: Kenilworth Kitchen -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Kenilworth, QLD</p>
+          <h2 class="project-name">Kitchen & Downstairs Tiling Renovation</h2>
+        </div>
+        <p class="project-caption">Upstairs kitchen and full downstairs tiling across a mint property in Kenilworth.</p>
+      </div>
+      <div class="photo-grid-5">
+        <div class="photo-item"><img src="images/services/kitchen1.jpg" alt="Kenilworth kitchen" loading="lazy"></div>
+        <div class="photo-item"><img src="images/services/kitchen2.jpg" alt="Kenilworth kitchen" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/kenilworth1.jpg" alt="Kenilworth kitchen" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/kenilworth2.jpg" alt="Kenilworth kitchen" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/kenilworth3.jpg" alt="Kenilworth kitchen" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 5: Mantra Noosa -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Noosa, QLD</p>
+          <h2 class="project-name">Mantra French Quarter — Full Renovation</h2>
+        </div>
+        <p class="project-caption">2 units fully renovated — bathrooms, whole main floors, splashbacks and decks tiled.</p>
+      </div>
+      <div class="photo-grid-3">
+        <div class="photo-item"><img src="images/services/reno1.jpg" alt="Mantra Noosa" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/mantra1.jpg" alt="Mantra Noosa" loading="lazy"></div>
+        <div class="photo-item"><img src="images/services/reno2.jpg" alt="Mantra Noosa" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/mantra2.jpg" alt="Mantra Noosa" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/mantra3.jpg" alt="Mantra Noosa" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/mantra4.jpg" alt="Mantra Noosa" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 6: Sebel Twin Waters -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Twin Waters, QLD</p>
+          <h2 class="project-name">The Sebel Twin Waters — Re-tile</h2>
+        </div>
+        <p class="project-caption">Ground level re-tile with works also completed on levels 2 & 3 of this Sunshine Coast resort.</p>
+      </div>
+      <div class="photo-grid-3">
+        <div class="photo-item"><img src="images/gallery/sebel1.jpg" alt="Sebel Twin Waters" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/sebel2.jpg" alt="Sebel Twin Waters" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/sebel3.jpg" alt="Sebel Twin Waters" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 7: Mooloolah Pool -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Mooloolah, QLD</p>
+          <h2 class="project-name">Pool Surround Tiling</h2>
+        </div>
+        <p class="project-caption">New pool surround tiling completed in Mooloolah — clean, durable, and perfectly finished.</p>
+      </div>
+      <div class="photo-grid-3">
+        <div class="photo-item"><img src="images/gallery/pool_mooloolah1.jpg" alt="Pool Mooloolah" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/pool_mooloolah2.jpg" alt="Pool Mooloolah" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/pool_mooloolah3.jpg" alt="Pool Mooloolah" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 8: Maroochydore Bathrooms -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Maroochydore, QLD</p>
+          <h2 class="project-name">Bathroom Tiling Renovations</h2>
+        </div>
+        <p class="project-caption">A couple of bathroom tiling renovations completed in Maroochydore — clean, modern, and precise.</p>
+      </div>
+      <div class="photo-grid-2">
+        <div class="photo-item"><img src="images/gallery/maroochydore1.jpg" alt="Maroochydore bathroom" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/maroochydore2.jpg" alt="Maroochydore bathroom" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 9: Nambour Christian College -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Nambour, QLD</p>
+          <h2 class="project-name">Nambour Christian College — School Bathrooms Re-tile</h2>
+        </div>
+        <p class="project-caption">Boys & Girls bathrooms re-tiled at Nambour Christian College — commercial-grade finish for high-traffic use.</p>
+      </div>
+      <div class="photo-grid-2">
+        <div class="photo-item"><img src="images/gallery/nambour1.jpg" alt="Nambour Christian College" loading="lazy"></div>
+        <div class="photo-item"><img src="images/gallery/nambour2.jpg" alt="Nambour Christian College" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- Project 10: Outdoor BBQ -->
+    <div class="project-block">
+      <div class="project-header">
+        <div>
+          <p class="project-location">Kenilworth, QLD</p>
+          <h2 class="project-name">Outdoor BBQ & Bench Area</h2>
+        </div>
+        <p class="project-caption">Outdoor bench and BBQ area tiled with epoxy grout to keep it looking mint and easy to clean.</p>
+      </div>
+      <div class="photo-grid-1">
+        <div class="photo-item"><img src="images/services/outdoor.jpg" alt="Outdoor BBQ area Kenilworth" loading="lazy"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INSTA STRIP -->
+<div class="insta-strip">
+  <h3>Follow our latest work</h3>
+  <p>New projects posted regularly — see what we've been up to.</p>
+  <a href="https://www.instagram.com/coastaltilesolutions/" target="_blank" class="insta-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    @coastaltilesolutions
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="Logo.jpeg" alt="Coastal Tile Solutions">
+        <p class="footer-tagline">Your go-to tiling experts on the Sunshine Coast.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0422783310">0422 783 310</a></li>
+            <li><a href="mailto:coastaltilesolutions01@gmail.com">Email Us</a></li>
+            <li><a href="https://www.instagram.com/coastaltilesolutions/" target="_blank">@coastaltilesolutions</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Coastal Tile Solutions. Sunshine Coast, QLD.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

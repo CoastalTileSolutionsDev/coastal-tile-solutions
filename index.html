@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coastal Tile Solutions — Sunshine Coast Tiling Experts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { DEFAULT: '#2A7A7B', dark: '#1d5758', light: '#3a9a9b', pale: '#e8f4f4' },
+            cream: '#F5F0EB',
+            charcoal: '#1A2B2B',
+            gold: '#C9A96E',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: #F5F0EB; color: #1A2B2B; }
+
+    /* NAV */
+    .nav-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav-bar.scrolled {
+      background: rgba(245, 240, 235, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(42,122,123,0.12);
+    }
+    .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo img { height: 48px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #1A2B2B; text-decoration: none; opacity: 0.8; transition: opacity 0.2s ease; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; color: #2A7A7B; }
+    .nav-cta { background: #2A7A7B; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.625rem 1.5rem; border-radius: 2px; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease; box-shadow: 0 4px 16px rgba(42,122,123,0.25); }
+    .nav-cta:hover { background: #1d5758; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(42,122,123,0.3); }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* HERO */
+    .hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 30%; background-repeat: no-repeat; transform: scale(1.05); transition: transform 8s ease; }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,43,43,0.85) 0%, rgba(26,43,43,0.4) 50%, rgba(26,43,43,0.1) 100%); }
+    .hero-grain { position: absolute; inset: 0; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 200px; }
+    .hero-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 2rem 8rem; max-width: 1280px; margin: 0 auto; }
+    .hero-tag { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A96E; margin-bottom: 1rem; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #fff; max-width: 700px; margin-bottom: 1.5rem; }
+    .hero-title em { font-style: italic; color: rgba(255,255,255,0.7); }
+    .hero-sub { font-family: 'DM Sans', sans-serif; font-size: 1.0625rem; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,0.72); max-width: 480px; margin-bottom: 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #2A7A7B; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.875rem 2rem; border-radius: 2px; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 24px rgba(42,122,123,0.4); display: inline-block; }
+    .btn-primary:hover { background: #1d5758; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(42,122,123,0.45); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-outline { border: 1px solid rgba(255,255,255,0.4); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.875rem 2rem; border-radius: 2px; text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease; display: inline-block; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .btn-outline:active { transform: translateY(0); }
+    .hero-scroll { position: absolute; bottom: 2.5rem; right: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 2; }
+    .hero-scroll span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-family: 'DM Sans', sans-serif; writing-mode: vertical-rl; }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+    /* SECTION HEADER */
+    .section-tag { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #2A7A7B; margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; color: #1A2B2B; }
+    .section-title em { font-style: italic; }
+
+    /* SERVICES */
+    .services-section { background: #fff; padding: 7rem 2rem; }
+    .services-inner { max-width: 1280px; margin: 0 auto; }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card { background: #F5F0EB; border-radius: 4px; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(42,122,123,0.15); }
+    .service-card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .service-card-body { padding: 1.75rem; }
+    .service-num { font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #2A7A7B; margin-bottom: 0.75rem; }
+    .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.375rem; font-weight: 500; color: #1A2B2B; margin-bottom: 0.5rem; }
+    .service-desc { font-size: 0.875rem; line-height: 1.65; color: #1A2B2B; opacity: 0.65; }
+
+    /* FEATURED WORK */
+    .work-section { background: #F5F0EB; padding: 7rem 2rem; }
+    .work-inner { max-width: 1280px; margin: 0 auto; }
+    .work-header { margin-bottom: 3.5rem; }
+    .work-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto; gap: 1px; background: #1A2B2B; border-radius: 4px; overflow: hidden; }
+    @media (max-width: 768px) { .work-grid { grid-template-columns: 1fr; } }
+    .work-item { position: relative; overflow: hidden; }
+    .work-item:first-child { grid-row: span 2; }
+    .work-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; min-height: 280px; }
+    .work-item:first-child img { min-height: 560px; }
+    .work-item:hover img { transform: scale(1.04); }
+    .work-item-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,43,43,0.7) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s ease; display: flex; align-items: flex-end; padding: 1.5rem; }
+    .work-item:hover .work-item-overlay { opacity: 1; }
+    .work-label { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
+
+    /* WHY US */
+    .why-section { background: #1A2B2B; padding: 7rem 2rem; }
+    .why-inner { max-width: 1280px; margin: 0 auto; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin-top: 4rem; }
+    @media (max-width: 768px) { .why-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .why-item { }
+    .why-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: rgba(42,122,123,0.35); line-height: 1; margin-bottom: 1.25rem; }
+    .why-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: #fff; margin-bottom: 0.75rem; }
+    .why-desc { font-size: 0.9375rem; line-height: 1.7; color: rgba(255,255,255,0.55); }
+    .why-divider { width: 2rem; height: 1px; background: #2A7A7B; margin-bottom: 1.25rem; }
+
+    /* CTA STRIP */
+    .cta-strip { background: #2A7A7B; padding: 5rem 2rem; position: relative; overflow: hidden; }
+    .cta-strip::before { content: ''; position: absolute; top: -60%; right: -10%; width: 500px; height: 500px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+    .cta-strip::after { content: ''; position: absolute; bottom: -40%; left: 5%; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.03); }
+    .cta-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; position: relative; z-index: 1; }
+    .cta-text-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.875rem, 3vw, 2.75rem); font-weight: 400; color: #fff; line-height: 1.2; }
+    .cta-text-sub { font-family: 'DM Sans', sans-serif; font-size: 1rem; color: rgba(255,255,255,0.7); margin-top: 0.5rem; }
+    .btn-cta { background: #fff; color: #2A7A7B; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.875rem 2.25rem; border-radius: 2px; text-decoration: none; white-space: nowrap; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 4px 16px rgba(0,0,0,0.15); display: inline-block; }
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-cta:active { transform: translateY(0); }
+
+    /* FOOTER */
+    footer { background: #111d1d; padding: 4rem 2rem 2.5rem; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-logo img { height: 52px; width: auto; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.9; }
+    .footer-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; color: rgba(255,255,255,0.45); margin-top: 0.75rem; }
+    .footer-nav { display: flex; gap: 4rem; flex-wrap: wrap; }
+    .footer-nav-col h4 { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #2A7A7B; margin-bottom: 1rem; }
+    .footer-nav-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-nav-col a { font-size: 0.9rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s ease; }
+    .footer-nav-col a:hover { color: #fff; }
+    .footer-bottom { padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 0.8125rem; color: rgba(255,255,255,0.3); }
+    .footer-insta { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s ease; }
+    .footer-insta:hover { color: #2A7A7B; }
+
+    /* MOBILE NAV */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-content { padding-bottom: 6rem; }
+      .services-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-bar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="Logo.jpeg" alt="Coastal Tile Solutions">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="tel:0422783310" class="nav-cta">Call 0422 783 310</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg" style="background-image: url('images/hero.jpg');"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Sunshine Coast, Queensland</p>
+    <h1 class="hero-title">Expert Tiling,<br><em>Crafted with Care</em></h1>
+    <p class="hero-sub">From bathrooms and pool surrounds to full renovations — precision tiling across the Sunshine Coast and beyond.</p>
+    <div class="hero-btns">
+      <a href="contact.html" class="btn-primary">Get a Free Quote</a>
+      <a href="gallery.html" class="btn-outline">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-inner">
+    <div class="services-header">
+      <div>
+        <p class="section-tag">What We Do</p>
+        <h2 class="section-title">Tiling for every<br><em>space & scale</em></h2>
+      </div>
+      <a href="services.html" style="font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#2A7A7B;text-decoration:none;border-bottom:1px solid #2A7A7B;padding-bottom:2px;white-space:nowrap;transition:opacity 0.2s ease;" onmouseout="this.style.opacity='1'" onmouseover="this.style.opacity='0.7'">View All Services →</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img class="service-card-img" src="images/services/bathroom1.jpg" alt="Bathroom Tiling" loading="lazy">
+        <div class="service-card-body">
+          <p class="service-num">01</p>
+          <h3 class="service-name">Bathroom Tiling</h3>
+          <p class="service-desc">Floor-to-ceiling, feature walls, niches and wet areas — in any format from 600×600 to large format 1200×600.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-card-img" src="images/services/kitchen1.jpg" alt="Kitchen Splashbacks" loading="lazy">
+        <div class="service-card-body">
+          <p class="service-num">02</p>
+          <h3 class="service-name">Kitchen & Splashbacks</h3>
+          <p class="service-desc">Precision cuts, modern layouts, and subway to pattern tiles — bringing clean lines to kitchens of every style.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-card-img" src="images/services/pool1.jpg" alt="Pool & Outdoor Tiling" loading="lazy">
+        <div class="service-card-body">
+          <p class="service-num">03</p>
+          <h3 class="service-name">Pool & Outdoor</h3>
+          <p class="service-desc">Non-slip surfaces, pool surrounds, patios and alfresco areas — durable, weather-resistant, and beautiful.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img class="service-card-img" src="images/services/reno1.jpg" alt="Full Renovations" loading="lazy">
+        <div class="service-card-body">
+          <p class="service-num">04</p>
+          <h3 class="service-name">Full Renovations</h3>
+          <p class="service-desc">End-to-end tiling for complete renovations — residential and commercial, single rooms to entire properties.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="work-section">
+  <div class="work-inner">
+    <div class="work-header">
+      <p class="section-tag">Recent Projects</p>
+      <h2 class="section-title">Our Work</h2>
+    </div>
+    <div class="work-grid">
+      <div class="work-item">
+        <img src="images/work/noosa1.jpg" alt="Noosa House" loading="lazy">
+        <div class="work-item-overlay"><span class="work-label">Noosa Full House Renovation</span></div>
+      </div>
+      <div class="work-item">
+        <img src="images/work/pool_mudjimba.jpg" alt="Pool Surround Mudjimba" loading="lazy">
+        <div class="work-item-overlay"><span class="work-label">Pool Surround — Mudjimba</span></div>
+      </div>
+      <div class="work-item">
+        <img src="images/services/bathroom2.jpg" alt="Bathroom Buderim" loading="lazy">
+        <div class="work-item-overlay"><span class="work-label">Bathroom — Buderim</span></div>
+      </div>
+      <div class="work-item">
+        <img src="images/services/outdoor.jpg" alt="Outdoor BBQ Area" loading="lazy">
+        <div class="work-item-overlay"><span class="work-label">Outdoor BBQ Area — Kenilworth</span></div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;text-align:right;">
+      <a href="gallery.html" style="font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#2A7A7B;text-decoration:none;border-bottom:1px solid #2A7A7B;padding-bottom:2px;transition:opacity 0.2s ease;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">View Full Gallery →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="why-inner">
+    <p class="section-tag" style="color:#2A7A7B;">Why Choose Us</p>
+    <h2 class="section-title" style="color:#fff;">The Coastal Tile<br><em>Difference</em></h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-divider"></div>
+        <h3 class="why-title">Local Sunshine Coast Team</h3>
+        <p class="why-desc">We're based right here on the Sunshine Coast — not a franchise, not a call centre. You deal directly with the tilers doing the work.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-divider"></div>
+        <h3 class="why-title">Quality Workmanship</h3>
+        <p class="why-desc">Precision cuts, dead-straight grout lines, and no shortcuts. We take pride in every job — from a single splashback to a full renovation.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-divider"></div>
+        <h3 class="why-title">Free Measure & Quote</h3>
+        <p class="why-desc">No pressure, no obligation. We'll come out, measure up, and give you a straight quote — so you know exactly where you stand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="cta-inner">
+    <div>
+      <h2 class="cta-text-title">Ready to transform<br>your space?</h2>
+      <p class="cta-text-sub">Call us today or send a message — we'll get back to you fast.</p>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="contact.html" class="btn-cta">Get a Free Quote</a>
+      <a href="tel:0422783310" style="border:1px solid rgba(255,255,255,0.4);color:#fff;font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;padding:0.875rem 2rem;border-radius:2px;text-decoration:none;white-space:nowrap;transition:border-color 0.2s ease,background 0.2s ease,transform 0.2s ease;display:inline-block;" onmouseover="this.style.borderColor='rgba(255,255,255,0.8)';this.style.background='rgba(255,255,255,0.08)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.4)';this.style.background='transparent'">0422 783 310</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="Logo.jpeg" alt="Coastal Tile Solutions">
+        <p class="footer-tagline">Your go-to tiling experts on the Sunshine Coast.</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-nav-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0422783310">0422 783 310</a></li>
+            <li><a href="mailto:coastaltilesolutions01@gmail.com">coastaltilesolutions01@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/coastaltilesolutions/" target="_blank">@coastaltilesolutions</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <h4>Service Areas</h4>
+          <ul>
+            <li><a href="#">Sunshine Coast</a></li>
+            <li><a href="#">Noosa</a></li>
+            <li><a href="#">Buderim</a></li>
+            <li><a href="#">Maroochydore</a></li>
+            <li><a href="#">Nambour & surrounds</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Coastal Tile Solutions. Sunshine Coast, QLD. All rights reserved.</p>
+      <a href="https://www.instagram.com/coastaltilesolutions/" target="_blank" class="footer-insta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Hero image zoom on load
+  const heroBg = document.getElementById('heroBg');
+  const img = new Image();
+  img.onload = () => heroBg.classList.add('loaded');
+  img.src = heroBg.style.backgroundImage.replace(/url\(['"]?/, '').replace(/['"]?\)/, '');
+</script>
+</body>
+</html>

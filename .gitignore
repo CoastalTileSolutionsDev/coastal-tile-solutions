@@ -1,0 +1,9 @@
+node_modules/
+temporary screenshots/
+.herenow/
+dist/
+*.json
+*.mjs
+brand_details.md
+prompt.md
+instagram_scrape.json
