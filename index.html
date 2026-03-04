@@ -85,6 +85,7 @@
     .services-section { background: #fff; padding: 7rem 2rem; }
     .services-inner { max-width: 1280px; margin: 0 auto; }
     .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 2rem; }
+    .services-header > div { flex: 1; min-width: 0; }
     .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
     @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .services-grid { grid-template-columns: 1fr; } }
@@ -153,7 +154,7 @@
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .hero-content { padding-bottom: 6rem; }
-      .services-header { flex-direction: column; }
+      .services-header { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
